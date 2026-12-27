@@ -1,0 +1,109 @@
+{
+  "6": {
+    "manual_fields": [
+      "age_at_admit",
+      "selected_gcsm",
+      "gcsm_assessment_age_hours",
+      "initial_gcs_total",
+      "spo2_last",
+      "bun_last"
+    ],
+    "effective_selected_groups": [
+      "age",
+      "terminal_gcsm",
+      "initial_gcs",
+      "spo2_last",
+      "bun_last"
+    ],
+    "selected_candidate": {
+      "max_depth": 2,
+      "learning_rate": 0.07,
+      "n_estimators": 500,
+      "subsample": 0.8,
+      "max_features": 1.0,
+      "min_samples_leaf": 64,
+      "loss": "coxph",
+      "early_stopping": false,
+      "declared_order": 7
+    }
+  },
+  "11": {
+    "manual_fields": [
+      "age_at_admit",
+      "charlson_prior_no_age",
+      "selected_gcsm",
+      "gcsm_assessment_age_hours",
+      "wpr_wbc",
+      "wpr_platelet",
+      "initial_gcs_total",
+      "spo2_last",
+      "wbc_absolute_last",
+      "bun_last",
+      "inr_last"
+    ],
+    "effective_selected_groups": [
+      "age",
+      "charlson",
+      "terminal_gcsm",
+      "wpr",
+      "initial_gcs",
+      "spo2_last",
+      "wbc_absolute_last",
+      "bun_last",
+      "inr_last"
+    ],
+    "selected_candidate": {
+      "max_depth": 2,
+      "learning_rate": 0.07,
+      "n_estimators": 500,
+      "subsample": 0.8,
+      "max_features": 1.0,
+      "min_samples_leaf": 64,
+      "loss": "coxph",
+      "early_stopping": false,
+      "declared_order": 7
+    }
+  },
+  "14": {
+    "manual_fields": [
+      "age_at_admit",
+      "charlson_prior_no_age",
+      "modified_non_neuro_sofa2_total",
+      "abnormal_non_neuro_organ_count",
+      "selected_gcsm",
+      "gcsm_assessment_age_hours",
+      "wpr_wbc",
+      "wpr_platelet",
+      "initial_gcs_total",
+      "spo2_last",
+      "wbc_absolute_last",
+      "bun_last",
+      "glucose_last",
+      "inr_last"
+    ],
+    "effective_selected_groups": [
+      "age",
+      "charlson",
+      "sofa",
+      "terminal_gcsm",
+      "wpr",
+      "initial_gcs",
+      "spo2_last",
+      "wbc_absolute_last",
+      "bun_last",
+      "glucose_last",
+      "inr_last"
+    ],
+    "selected_candidate": {
+      "max_depth": 3,
+      "learning_rate": 0.07,
+      "n_estimators": 500,
+      "subsample": 0.8,
+      "max_features": 1.0,
+      "min_samples_leaf": 64,
+      "loss": "coxph",
+      "early_stopping": false,
+      "declared_order": 11
+    }
+  }
+}

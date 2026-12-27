@@ -1,0 +1,1022 @@
+{
+  "schema_version": "renew-compact-ordinal",
+  "budgets": [
+    6,
+    11,
+    14
+  ],
+  "groups": [
+    {
+      "id": "age",
+      "source": "core",
+      "kind": "age",
+      "raw_columns": [
+        "age_at_admit"
+      ],
+      "model_columns": [
+        "age_linear",
+        "age_rcs_nonlinear"
+      ],
+      "manual_fields": [
+        "age_at_admit"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 0,
+      "manual_field_units": {
+        "age_at_admit": "years"
+      },
+      "source_preparation": "age_at_admit: index admission; event: admittime; availability: admittime; missing: not expected; HOLD if absent",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "sex",
+      "source": "core",
+      "kind": "sex",
+      "raw_columns": [
+        "gender"
+      ],
+      "model_columns": [
+        "sex_female"
+      ],
+      "manual_fields": [
+        "gender"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 1,
+      "manual_field_units": {
+        "gender": "M/F"
+      },
+      "source_preparation": "gender: index admission; event: admittime; availability: admittime; missing: HOLD if outside frozen M/F coding",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "charlson",
+      "source": "core",
+      "kind": "numeric",
+      "raw_columns": [
+        "charlson_prior_no_age"
+      ],
+      "model_columns": [
+        "charlson_prior_no_age"
+      ],
+      "manual_fields": [
+        "charlson_prior_no_age"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 2,
+      "manual_field_units": {
+        "charlson_prior_no_age": "points"
+      },
+      "source_preparation": "charlson_prior_no_age: prior.dischtime < index.admittime; event: latest qualifying prior dischtime; availability: latest qualifying prior dischtime; missing: no prior admission/mapping=0; never use index diagnosis",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "rbc",
+      "source": "core",
+      "kind": "log1p",
+      "raw_columns": [
+        "rbc_completed_ml"
+      ],
+      "model_columns": [
+        "log1p_rbc_completed_ml"
+      ],
+      "manual_fields": [
+        "rbc_completed_ml"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 3,
+      "manual_field_units": {
+        "rbc_completed_ml": "mL"
+      },
+      "source_preparation": "rbc_completed_ml: episode_start to t0; event: endtime of latest completed eligible segment; availability: greatest(endtime,storetime); both <=t0; missing: only FinishedRunning; amountuom=mL; no patient deletion",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "non_rbc",
+      "source": "core",
+      "kind": "binary",
+      "raw_columns": [
+        "non_rbc_component_ever"
+      ],
+      "model_columns": [
+        "non_rbc_component_ever"
+      ],
+      "manual_fields": [
+        "non_rbc_component_ever"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 4,
+      "manual_field_units": {
+        "non_rbc_component_ever": "binary"
+      },
+      "source_preparation": "non_rbc_component_ever: episode_start to t0; event: latest eligible starttime; availability: storetime<=t0 and event_time<t0; missing: unmeasured is definitionally no confirmed exposure",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "vasopressor_hours",
+      "source": "core",
+      "kind": "log1p",
+      "raw_columns": [
+        "vasopressor_active_hours"
+      ],
+      "model_columns": [
+        "log1p_vasopressor_active_hours"
+      ],
+      "manual_fields": [
+        "vasopressor_active_hours"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 5,
+      "manual_field_units": {
+        "vasopressor_active_hours": "hours"
+      },
+      "source_preparation": "vasopressor_active_hours: episode_start to t0; event: union of clipped starttime/endtime intervals; availability: source storetime<=t0; feature available at t0; missing: no separate ever indicator",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "ventilation_hours",
+      "source": "core",
+      "kind": "log1p",
+      "raw_columns": [
+        "cumulative_invasive_ventilation_hours"
+      ],
+      "model_columns": [
+        "log1p_cumulative_invasive_ventilation_hours"
+      ],
+      "manual_fields": [
+        "cumulative_invasive_ventilation_hours"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 6,
+      "manual_field_units": {
+        "cumulative_invasive_ventilation_hours": "hours"
+      },
+      "source_preparation": "cumulative_invasive_ventilation_hours: episode_start to t0; event: union of positive-pressure evidence intervals; each record supports at most 14h and explicit nonactive truncates; availability: greatest(charttime,storetime)<=t0; final cumulative value available at t0; missing: tracheostomy alone is not positive; 321 candidate segments retained in ledger",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "icp_procedure",
+      "source": "core",
+      "kind": "binary",
+      "raw_columns": [
+        "icp_monitor_or_csf_diversion_ever"
+      ],
+      "model_columns": [
+        "icp_monitor_or_csf_diversion_ever"
+      ],
+      "manual_fields": [
+        "icp_monitor_or_csf_diversion_ever"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 7,
+      "manual_field_units": {
+        "icp_monitor_or_csf_diversion_ever": "binary"
+      },
+      "source_preparation": "icp_monitor_or_csf_diversion_ever: episode_start to t0; event: completed endtime; availability: greatest(endtime,storetime)<=t0; missing: absence is no confirmed procedure; no patient deletion",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "cranial_operation",
+      "source": "core",
+      "kind": "binary",
+      "raw_columns": [
+        "cranial_operation_ever"
+      ],
+      "model_columns": [
+        "cranial_operation_ever"
+      ],
+      "manual_fields": [
+        "cranial_operation_ever"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 8,
+      "manual_field_units": {
+        "cranial_operation_ever": "binary"
+      },
+      "source_preparation": "cranial_operation_ever: index admission before t0; event: chartdate for earlier dates; time-stamped postoperative radiology for same date; availability: earlier date bounded by chartdate+1d<t0; same-day proxy storetime<=t0; missing: same-day date-only code is not positive; retained in uncertainty ledger",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "icu_hours",
+      "source": "core",
+      "kind": "log1p",
+      "raw_columns": [
+        "icu_episode_hours"
+      ],
+      "model_columns": [
+        "log1p_icu_episode_hours"
+      ],
+      "manual_fields": [
+        "icu_episode_hours"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 9,
+      "manual_field_units": {
+        "icu_episode_hours": "hours"
+      },
+      "source_preparation": "icu_episode_hours: episode_start to t0; event: t0-episode_start; availability: t0; missing: HOLD if episode_start/t0 absent; frozen cohort has none",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "sofa",
+      "source": "core",
+      "kind": "sofa",
+      "raw_columns": [
+        "modified_non_neuro_sofa2_total",
+        "abnormal_non_neuro_organ_count"
+      ],
+      "model_columns": [
+        "modified_non_neuro_sofa2_total",
+        "abnormal_non_neuro_organ_count"
+      ],
+      "manual_fields": [
+        "modified_non_neuro_sofa2_total",
+        "abnormal_non_neuro_organ_count"
+      ],
+      "manual_field_count": 2,
+      "binary_columns": [],
+      "order": 10,
+      "manual_field_units": {
+        "modified_non_neuro_sofa2_total": "points",
+        "abnormal_non_neuro_organ_count": "count"
+      },
+      "source_preparation": "Five non-neurologic organ domains; original selected 24-hour window, up-to-48-hour rollback and unobserved handling; two already computed scores, NOT ordinary SOFA.",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "terminal_pupil",
+      "source": "core",
+      "kind": "pupil",
+      "raw_columns": [
+        "nonreactive_pupil_count",
+        "pupil_unassessable"
+      ],
+      "model_columns": [
+        "nonreactive_pupil_count",
+        "pupil_unassessable"
+      ],
+      "manual_fields": [
+        "terminal_pupil"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 11,
+      "manual_field_units": {
+        "terminal_pupil": "count or unassessable"
+      },
+      "source_preparation": "nonreactive_pupil_count: [t0-6h,t0); event: latest anchor and paired opposite side within 30min; availability: greatest(charttime,storetime)<=t0 for both available sides; missing: missing side contributes 0 to count and sets unassessable=1 | pupil_unassessable: [t0-6h,t0); event: same pupil assessment; availability: same pupil assessment; missing: 1 if bilateral pair unavailable/unreliable; patient retained",
+      "missing_option": "One joint category preserves count0/1/2 and unassessable0/1. Missing side contributes0, recorded opposite side retained; unreliable bilateral states retained. Numeric0/1/2 alias complete; unassessable aliases count0+flag1."
+    },
+    {
+      "id": "terminal_gcsm",
+      "source": "core",
+      "kind": "gcsm",
+      "raw_columns": [
+        "selected_gcsm",
+        "gcsm_assessment_age_hours",
+        "gcsm_unassessable"
+      ],
+      "model_columns": [
+        "selected_gcsm",
+        "gcsm_assessment_age_hours",
+        "gcsm_unassessable"
+      ],
+      "manual_fields": [
+        "selected_gcsm",
+        "gcsm_assessment_age_hours"
+      ],
+      "manual_field_count": 2,
+      "binary_columns": [
+        "gcsm_unassessable"
+      ],
+      "order": 12,
+      "manual_field_units": {
+        "selected_gcsm": "points",
+        "gcsm_assessment_age_hours": "h"
+      },
+      "source_preparation": "Last reliable episode GCS-M known at t0; elapsed hours from event_time.",
+      "missing_option": "Jointly unavailable score and hours, with derived indicator."
+    },
+    {
+      "id": "wpr",
+      "source": "core",
+      "kind": "wpr",
+      "raw_columns": [
+        "log2_wpr",
+        "wpr_unavailable"
+      ],
+      "model_columns": [
+        "log2_wpr_imputed",
+        "wpr_unavailable"
+      ],
+      "manual_fields": [
+        "wpr_wbc",
+        "wpr_platelet"
+      ],
+      "manual_field_count": 2,
+      "binary_columns": [],
+      "order": 13,
+      "manual_field_units": {
+        "wpr_wbc": "10^9/L",
+        "wpr_platelet": "10^9/L"
+      },
+      "source_preparation": "log2_wpr: [t0-24h,t0); event: latest same-specimen CBC charttime; availability: both storetimes and charttime<=t0; missing: no global imputation; paired positive K/uL values only | wpr_unavailable: [t0-24h,t0); event: same WPR specimen; availability: same WPR specimen; missing: 1=no eligible pair; patient retained",
+      "missing_option": "both paired manual values null"
+    },
+    {
+      "id": "initial_gcs",
+      "source": "extension",
+      "kind": "initial",
+      "raw_columns": [
+        "initial_gcs_total_value",
+        "initial_gcs_unassessable"
+      ],
+      "model_columns": [
+        "initial_gcs_total_value",
+        "initial_gcs_unassessable"
+      ],
+      "manual_fields": [
+        "initial_gcs_total"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [
+        "initial_gcs_unassessable"
+      ],
+      "order": 14,
+      "manual_field_units": {
+        "initial_gcs_total": "points"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "initial_pupil",
+      "source": "extension",
+      "kind": "initial",
+      "raw_columns": [
+        "initial_pupil_nonreactive_count_value",
+        "initial_pupil_unassessable"
+      ],
+      "model_columns": [
+        "initial_pupil_nonreactive_count_value",
+        "initial_pupil_unassessable"
+      ],
+      "manual_fields": [
+        "initial_pupil"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [
+        "initial_pupil_unassessable"
+      ],
+      "order": 15,
+      "manual_field_units": {
+        "initial_pupil": "count"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "icp_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "icp_last"
+      ],
+      "model_columns": [
+        "icp_last"
+      ],
+      "manual_fields": [
+        "icp_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 16,
+      "manual_field_units": {
+        "icp_last": "mmHg"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "invasive_vent_active_t0",
+      "source": "extension",
+      "kind": "binary",
+      "raw_columns": [
+        "invasive_vent_active_t0"
+      ],
+      "model_columns": [
+        "invasive_vent_active_t0"
+      ],
+      "manual_fields": [
+        "invasive_vent_active_t0"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [
+        "invasive_vent_active_t0"
+      ],
+      "order": 17,
+      "manual_field_units": {
+        "invasive_vent_active_t0": "binary"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "vasopressor_active_t0",
+      "source": "extension",
+      "kind": "binary",
+      "raw_columns": [
+        "vasopressor_active_t0"
+      ],
+      "model_columns": [
+        "vasopressor_active_t0"
+      ],
+      "manual_fields": [
+        "vasopressor_active_t0"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [
+        "vasopressor_active_t0"
+      ],
+      "order": 18,
+      "manual_field_units": {
+        "vasopressor_active_t0": "binary"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "rrt",
+      "source": "extension",
+      "kind": "rrt",
+      "raw_columns": [
+        "rrt_ever",
+        "rrt_active_t0"
+      ],
+      "model_columns": [
+        "rrt_ever",
+        "rrt_active_t0"
+      ],
+      "manual_fields": [
+        "rrt_ever",
+        "rrt_active_t0"
+      ],
+      "manual_field_count": 2,
+      "binary_columns": [
+        "rrt_ever",
+        "rrt_active_t0"
+      ],
+      "order": 19,
+      "manual_field_units": {
+        "rrt_ever": "binary",
+        "rrt_active_t0": "binary"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "hyperosmolar_ever",
+      "source": "extension",
+      "kind": "binary",
+      "raw_columns": [
+        "hyperosmolar_ever"
+      ],
+      "model_columns": [
+        "hyperosmolar_ever"
+      ],
+      "manual_fields": [
+        "hyperosmolar_ever"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [
+        "hyperosmolar_ever"
+      ],
+      "order": 20,
+      "manual_field_units": {
+        "hyperosmolar_ever": "binary"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "sedative_active_t0",
+      "source": "extension",
+      "kind": "binary",
+      "raw_columns": [
+        "sedative_active_t0"
+      ],
+      "model_columns": [
+        "sedative_active_t0"
+      ],
+      "manual_fields": [
+        "sedative_active_t0"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [
+        "sedative_active_t0"
+      ],
+      "order": 21,
+      "manual_field_units": {
+        "sedative_active_t0": "binary"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "nmb_active_t0",
+      "source": "extension",
+      "kind": "binary",
+      "raw_columns": [
+        "nmb_active_t0"
+      ],
+      "model_columns": [
+        "nmb_active_t0"
+      ],
+      "manual_fields": [
+        "nmb_active_t0"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [
+        "nmb_active_t0"
+      ],
+      "order": 22,
+      "manual_field_units": {
+        "nmb_active_t0": "binary"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "required; categorical unassessable only where defined"
+    },
+    {
+      "id": "heart_rate_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "heart_rate_last"
+      ],
+      "model_columns": [
+        "heart_rate_last"
+      ],
+      "manual_fields": [
+        "heart_rate_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 23,
+      "manual_field_units": {
+        "heart_rate_last": "bpm"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "systolic_bp_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "systolic_bp_last"
+      ],
+      "model_columns": [
+        "systolic_bp_last"
+      ],
+      "manual_fields": [
+        "systolic_bp_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 24,
+      "manual_field_units": {
+        "systolic_bp_last": "mmHg"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "mean_arterial_pressure_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "mean_arterial_pressure_last"
+      ],
+      "model_columns": [
+        "mean_arterial_pressure_last"
+      ],
+      "manual_fields": [
+        "mean_arterial_pressure_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 25,
+      "manual_field_units": {
+        "mean_arterial_pressure_last": "mmHg"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "respiratory_rate_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "respiratory_rate_last"
+      ],
+      "model_columns": [
+        "respiratory_rate_last"
+      ],
+      "manual_fields": [
+        "respiratory_rate_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 26,
+      "manual_field_units": {
+        "respiratory_rate_last": "breaths/min"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "temperature_c_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "temperature_c_last"
+      ],
+      "model_columns": [
+        "temperature_c_last"
+      ],
+      "manual_fields": [
+        "temperature_c_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 27,
+      "manual_field_units": {
+        "temperature_c_last": "degC"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "spo2_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "spo2_last"
+      ],
+      "model_columns": [
+        "spo2_last"
+      ],
+      "manual_fields": [
+        "spo2_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 28,
+      "manual_field_units": {
+        "spo2_last": "%"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "fio2_fraction_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "fio2_fraction_last"
+      ],
+      "model_columns": [
+        "fio2_fraction_last"
+      ],
+      "manual_fields": [
+        "fio2_fraction_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 29,
+      "manual_field_units": {
+        "fio2_fraction_last": "fraction"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "peep_cmh2o_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "peep_cmh2o_last"
+      ],
+      "model_columns": [
+        "peep_cmh2o_last"
+      ],
+      "manual_fields": [
+        "peep_cmh2o_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 30,
+      "manual_field_units": {
+        "peep_cmh2o_last": "cmH2O"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "hemoglobin_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "hemoglobin_last"
+      ],
+      "model_columns": [
+        "hemoglobin_last"
+      ],
+      "manual_fields": [
+        "hemoglobin_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 31,
+      "manual_field_units": {
+        "hemoglobin_last": "g/dL"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "wbc_absolute_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "wbc_absolute_last"
+      ],
+      "model_columns": [
+        "wbc_absolute_last"
+      ],
+      "manual_fields": [
+        "wbc_absolute_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 32,
+      "manual_field_units": {
+        "wbc_absolute_last": "K/uL"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "platelet_absolute_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "platelet_absolute_last"
+      ],
+      "model_columns": [
+        "platelet_absolute_last"
+      ],
+      "manual_fields": [
+        "platelet_absolute_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 33,
+      "manual_field_units": {
+        "platelet_absolute_last": "K/uL"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "sodium_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "sodium_last"
+      ],
+      "model_columns": [
+        "sodium_last"
+      ],
+      "manual_fields": [
+        "sodium_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 34,
+      "manual_field_units": {
+        "sodium_last": "mEq/L"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "potassium_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "potassium_last"
+      ],
+      "model_columns": [
+        "potassium_last"
+      ],
+      "manual_fields": [
+        "potassium_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 35,
+      "manual_field_units": {
+        "potassium_last": "mEq/L"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "bicarbonate_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "bicarbonate_last"
+      ],
+      "model_columns": [
+        "bicarbonate_last"
+      ],
+      "manual_fields": [
+        "bicarbonate_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 36,
+      "manual_field_units": {
+        "bicarbonate_last": "mEq/L"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "bun_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "bun_last"
+      ],
+      "model_columns": [
+        "bun_last"
+      ],
+      "manual_fields": [
+        "bun_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 37,
+      "manual_field_units": {
+        "bun_last": "mg/dL"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "creatinine_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "creatinine_last"
+      ],
+      "model_columns": [
+        "creatinine_last"
+      ],
+      "manual_fields": [
+        "creatinine_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 38,
+      "manual_field_units": {
+        "creatinine_last": "mg/dL"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "glucose_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "glucose_last"
+      ],
+      "model_columns": [
+        "glucose_last"
+      ],
+      "manual_fields": [
+        "glucose_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 39,
+      "manual_field_units": {
+        "glucose_last": "mg/dL"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "lactate_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "lactate_last"
+      ],
+      "model_columns": [
+        "lactate_last"
+      ],
+      "manual_fields": [
+        "lactate_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 40,
+      "manual_field_units": {
+        "lactate_last": "mmol/L"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "inr_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "inr_last"
+      ],
+      "model_columns": [
+        "inr_last"
+      ],
+      "manual_fields": [
+        "inr_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 41,
+      "manual_field_units": {
+        "inr_last": "ratio"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "albumin_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "albumin_last"
+      ],
+      "model_columns": [
+        "albumin_last"
+      ],
+      "manual_fields": [
+        "albumin_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 42,
+      "manual_field_units": {
+        "albumin_last": "g/dL"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    },
+    {
+      "id": "bilirubin_total_last",
+      "source": "extension",
+      "kind": "numeric",
+      "raw_columns": [
+        "bilirubin_total_last"
+      ],
+      "model_columns": [
+        "bilirubin_total_last"
+      ],
+      "manual_fields": [
+        "bilirubin_total_last"
+      ],
+      "manual_field_count": 1,
+      "binary_columns": [],
+      "order": 43,
+      "manual_field_units": {
+        "bilirubin_total_last": "mg/dL"
+      },
+      "source_preparation": "Original frozen clinical definition; t0-visible events only; enter existing audited summary, not recomputed alternative.",
+      "missing_option": "explicit null (unavailable, never normal)"
+    }
+  ]
+}

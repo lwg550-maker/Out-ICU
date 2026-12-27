@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0",
+  "python": {
+    "version": "3.12.14",
+    "implementation": "CPython",
+    "venv_executable": ".venv-a5/Scripts/python.exe",
+    "executable_sha256": "8E11F5C0C4CDEA438059FEEA1B750721929433374B389674C8368AE8BFCBF525",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "pip_version": "25.0.1",
+  "packages": {
+    "lifelines": {
+      "version": "0.30.0",
+      "wheel_path": "vendor/a5_wheels/lifelines-0.30.0-py3-none-any.whl",
+      "wheel_sha256": "AC7C602C8ACECED9770D3977817C9D99C250ED8CD86F2567FA0D23E4E8014BF9",
+      "license": "MIT License"
+    },
+    "scikit-survival": {
+      "version": "0.28.0",
+      "wheel_path": "vendor/a5_wheels/scikit_survival-0.28.0-cp312-cp312-win_amd64.whl",
+      "wheel_sha256": "0A3DC0019CDD8CA9522A91A3503F57F72010736F6660EFEE385F1A2576C748A7",
+      "license": "GPL-3.0-or-later"
+    }
+  },
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "NUMEXPR_NUM_THREADS": "1",
+  "max_fit_workers": 12,
+  "offline_install": {
+    "wheel_directory": "vendor/a5_wheels",
+    "wheel_n": 33,
+    "command": ".venv-a5/Scripts/python.exe -m pip install --no-index --find-links vendor/a5_wheels lifelines==0.30.0 scikit-survival==0.28.0"
+  },
+  "offline_wheels": [
+    {
+      "path": "vendor/a5_wheels/autograd-1.9.1-py3-none-any.whl",
+      "distribution": "autograd",
+      "version": "1.9.1",
+      "sha256": "B788BAE3FA010CBFFB4CFB7B8BA2A3F0DAA6072A8506DA6164C779FE9CF3E05A",
+      "metadata_sha256": "5161EF3B8C7AFB41D5337C3BDC800FB20C3C91E804DAA29969C9F3A911FFC1B9",
+      "license": "MIT"
+    },
+    {
+      "path": "vendor/a5_wheels/autograd_gamma-0.4.2-py3-none-any.whl",
+      "distribution": "autograd-gamma",
+      "version": "0.4.2",
+      "sha256": "6BF89881CCB5C320EC10927410D6DA816BC628B17183F4DEE674E6D757AB5552",
+      "metadata_sha256": "D6C4213A942DCF63E7C20438FEC2294760839E3DF117B471DA5D57E0E26D4D53",
+      "license": "SEE_WHEEL_METADATA"
+    },
+    {
+      "path": "vendor/a5_wheels/cloudpickle-3.1.2-py3-none-any.whl",
+      "distribution": "cloudpickle",
+      "version": "3.1.2",
+      "sha256": "9ACB47F6AFD73F60DC1DF93BB801B472F05FF42FA6C84167D25CB206BE1FBF4A",
+      "metadata_sha256": "3D0263BFE9EE4F23B244BDCAFF73ACBE7A1957EBF82743B6AE42693ADC48D721",
+      "license": "BSD License"
+    },
+    {
+      "path": "vendor/a5_wheels/contourpy-1.4.0-cp312-cp312-win_amd64.whl",
+      "distribution": "contourpy",
+      "version": "1.4.0",
+      "sha256": "6E697D94E69F499FF6BEBB899CAE97A58D5D14F0E1FE9568B43A0248D2F9AF8C",
+      "metadata_sha256": "40450ACD747B288A5DB999C435E1E921FFEE0A38C7884A80CD46934C8004568F",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "path": "vendor/a5_wheels/cycler-0.12.1-py3-none-any.whl",
+      "distribution": "cycler",
+      "version": "0.12.1",
+      "sha256": "85CEF7CFF222D8644161529808465972E51340599459B8AC3CCBAC5A854E0D30",
+      "metadata_sha256": "23289E19B76F1E01394227696E6AF2B6CD1CE79E89731209BF9195148B18ED36",
+      "license": "BSD License"
+    },
+    {
+      "path": "vendor/a5_wheels/ecos-2.0.14-cp312-cp312-win_amd64.whl",
+      "distribution": "ecos",
+      "version": "2.0.14",
+      "sha256": "718EB62AFB8E45426BCC365EBAF3CA9F610AFCBB754DE6073EF5F104DA8FCA1F",
+      "metadata_sha256": "C6EA48E7F8E32B087BF5C38DA4ADCB060EF24D6F8DF3588593ED611001032803",
+      "license": "SEE_WHEEL_METADATA"
+    },
+    {
+      "path": "vendor/a5_wheels/fonttools-4.68.0-cp312-cp312-win_amd64.whl",
+      "distribution": "fonttools",
+      "version": "4.68.0",
+      "sha256": "FEDC183BDBC3FDBFBDCA26E0E04566D089CBB404712509A4E824608E9304CC77",
+      "metadata_sha256": "7382B1E9EDAA1A2766B381CA2BC6D07ACD150C96CA2BACC00DAFA8D2631DEA91",
+      "license": "SEE_WHEEL_METADATA"
+    },
+    {
+      "path": "vendor/a5_wheels/formulaic-1.2.2-py3-none-any.whl",
+      "distribution": "formulaic",
+      "version": "1.2.2",
+      "sha256": "0F84FF49E3FC9DC0E68AB08A0A9427874021AA6C558E66B44DC634A35739B09B",
+      "metadata_sha256": "ABC2CE34C42D629B55AA1665550D8F1BA50FCACF874DB97954F3B9F2890E0643",
+      "license": "MIT"
+    },
+    {
+      "path": "vendor/a5_wheels/interface_meta-2.0.1-py3-none-any.whl",
+      "distribution": "interface_meta",
+      "version": "2.0.1",
+      "sha256": "F38016BEF9A4429B6D0792D809BE7B65E9781820C674BF7F463999086B6E6323",
+      "metadata_sha256": "E9F0A6845E13E5DE8B4EE9419760CA1517EE3CDD2C41B1B205499122117F0222",
+      "license": "SEE_WHEEL_METADATA"
+    },
+    {
+      "path": "vendor/a5_wheels/jinja2-3.1.6-py3-none-any.whl",
+      "distribution": "Jinja2",
+      "version": "3.1.6",
+      "sha256": "85ECE4451F492D0C13C5DD7C13A64681A86AFAE63A5F347908DAF103CE6D2F67",
+      "metadata_sha256": "68C5548FB67C4132A13898D9B31EC50C6BEA2ABDD915D921F214355C3A6499C8",
+      "license": "BSD License"
+    },
+    {
+      "path": "vendor/a5_wheels/joblib-1.6.0-py3-none-any.whl",
+      "distribution": "joblib",
+      "version": "1.6.0",
+      "sha256": "3DBBF9F6E4B592A2357B854608E980FE6390D131D7A82F011A377EF2EBEF7ABA",
+      "metadata_sha256": "C5FD6509906C5795FD6724D97BC1709D1F266B78AFF92C0156D6CF5AD7C045E3",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "path": "vendor/a5_wheels/kiwisolver-1.5.1-cp312-cp312-win_amd64.whl",
+      "distribution": "kiwisolver",
+      "version": "1.5.1",
+      "sha256": "06A6917674DE9E0FE3F66F5430787F59A9F2DDB64AF9B714EAEC547E29EF5C19",
+      "metadata_sha256": "4E635948BF0B496E7E1BF6B8F7F577504670453459BD98E8DCFB0B919257D476",
+      "license": "BSD License"
+    },
+    {
+      "path": "vendor/a5_wheels/lifelines-0.30.0-py3-none-any.whl",
+      "distribution": "lifelines",
+      "version": "0.30.0",
+      "sha256": "AC7C602C8ACECED9770D3977817C9D99C250ED8CD86F2567FA0D23E4E8014BF9",
+      "metadata_sha256": "2AFA591D5EF1F0BF3B316AB7AE488359E928B9616F3A9D1DCD4A0F28751FC64E",
+      "license": "MIT License"
+    },
+    {
+      "path": "vendor/a5_wheels/markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+      "distribution": "MarkupSafe",
+      "version": "3.0.4",
+      "sha256": "11935DF9BF455ED0C04EB87BCD720F02B1FE5E02128A9430F23AED6F93336FC7",
+      "metadata_sha256": "08FA79954AB288D778B0FEE4F0E6C7DBC869E545A415747D1324622465D3B08D",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "path": "vendor/a5_wheels/matplotlib-3.11.2-cp312-cp312-win_amd64.whl",
+      "distribution": "matplotlib",
+      "version": "3.11.2",
+      "sha256": "C5C1C68EE401FC98271263410F0E5CE88285ABACF7627132914E8ADF3D70FF43",
+      "metadata_sha256": "E5F532226D1025AF2DD15FF951DF27391F66D46403B8244EA61E6B8EB3E4D806",
+      "license": "Python Software Foundation License"
+    },
+    {
+      "path": "vendor/a5_wheels/narwhals-2.28.0-py3-none-any.whl",
+      "distribution": "narwhals",
+      "version": "2.28.0",
+      "sha256": "1F69D6385EC30E2FA6E1FDEB37C562ECABD0F713F6F3E3B58A668C5C9DF9567F",
+      "metadata_sha256": "D0DA2A7F975C93DC3845BF5D56A4EC09B83709BC31330F5A9CC2031B2A729AED",
+      "license": "MIT"
+    },
+    {
+      "path": "vendor/a5_wheels/numexpr-2.14.2-cp312-cp312-win_amd64.whl",
+      "distribution": "numexpr",
+      "version": "2.14.2",
+      "sha256": "8FC55D14BCF17B3FE69213BEA14F999451892B4690717008C66F2EDFD6A085CE",
+      "metadata_sha256": "97E864E157303084AD894C77C0324DC92F1ADA6E888C33F764DC78CDDE03B1D7",
+      "license": "MIT"
+    },
+    {
+      "path": "vendor/a5_wheels/numpy-2.5.4-cp312-cp312-win_amd64.whl",
+      "distribution": "numpy",
+      "version": "2.5.4",
+      "sha256": "A7B1B6353E36A7E50DE2973A38D705C88EE93ADCF120673CEE7F45A4A3FA223A",
+      "metadata_sha256": "E2B909D6A37D76C2BC130F528D7FED0C517322BCE16DC7846B6A6DF30E200403",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    },
+    {
+      "path": "vendor/a5_wheels/osqp-1.1.3-cp312-cp312-win_amd64.whl",
+      "distribution": "osqp",
+      "version": "1.1.3",
+      "sha256": "E7E9BD3939E47E726673218A7B04B9784ECBF9EF0B8BC69107D20CC659836AC1",
+      "metadata_sha256": "0DDA11154461F67633F0F13BF59BC173701F3CED5DFFA950BB7F52A10D357E5E",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "vendor/a5_wheels/packaging-26.3-py3-none-any.whl",
+      "distribution": "packaging",
+      "version": "26.3",
+      "sha256": "D7193F7C8E4E93F444FDE0262BF90AF30E16FA0AD0AD44CB553C87339B23CD1C",
+      "metadata_sha256": "70FDB89FC4D4A9A043BF7372B8972BCC883FDDFF34AB55E9CF80D73875384763",
+      "license": "Apache-2.0 OR BSD-2-Clause"
+    },
+    {
+      "path": "vendor/a5_wheels/pandas-3.1.0-cp312-cp312-win_amd64.whl",
+      "distribution": "pandas",
+      "version": "3.1.0",
+      "sha256": "B8C75DBB27C7D170B25C13DD35515DA4BB92D40FE8BB3BD2C69A95DE2218889B",
+      "metadata_sha256": "B2B43910A5EF734A08BE961DF9C484F4664AD9EC2FA5A08294D0EDFA08BCDD4B",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "path": "vendor/a5_wheels/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+      "distribution": "pillow",
+      "version": "13.0.0",
+      "sha256": "FF3FE9EB621FBB9DB4C4BE33AB946F6BAC5F98AB50CA8D3260503653656C961B",
+      "metadata_sha256": "140F39CB31EC9B46109828A6286F034A4848621263D6AAB38D2F142083DD06C5",
+      "license": "MIT-CMU"
+    },
+    {
+      "path": "vendor/a5_wheels/pyparsing-3.3.3-py3-none-any.whl",
+      "distribution": "pyparsing",
+      "version": "3.3.3",
+      "sha256": "ECE8C00A69CF01B45D0B1DEDABB469C90D8CAF996D4FDA40F147627A122849A4",
+      "metadata_sha256": "F2CA34052D720622D300023472EF8AE94FE5B57D69ACBB28A8667F6DD0E13497",
+      "license": "MIT"
+    },
+    {
+      "path": "vendor/a5_wheels/python_dateutil-3.0.0-py2.py3-none-any.whl",
+      "distribution": "python-dateutil",
+      "version": "3.0.0",
+      "sha256": "3C79630202E4152C6ADD678446984236EFE4F57E84D8E892AAB0637BAB82E9FD",
+      "metadata_sha256": "E10EAD93598AED51BDB28AA30EF64EE5D6CCC871E88741D220E504E979AF4695",
+      "license": "Apache Software License"
+    },
+    {
+      "path": "vendor/a5_wheels/scikit_learn-1.9.1-cp312-cp312-win_amd64.whl",
+      "distribution": "scikit-learn",
+      "version": "1.9.1",
+      "sha256": "4B59ABB30618121CC46B45972D6BF53A7128B4DF4CD346C6CA6F4D5F9031E49C",
+      "metadata_sha256": "32E503C710A61E4E04BE4EDB450F9F8141233AC6AF3F3DB59A877667538FA4EC",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "path": "vendor/a5_wheels/scikit_survival-0.28.0-cp312-cp312-win_amd64.whl",
+      "distribution": "scikit-survival",
+      "version": "0.28.0",
+      "sha256": "0A3DC0019CDD8CA9522A91A3503F57F72010736F6660EFEE385F1A2576C748A7",
+      "metadata_sha256": "47C90650E8D54975A5DE9FAB1D1005EB94E4B92F99FA5DFAAE439B7BEDE34538",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "path": "vendor/a5_wheels/scipy-1.18.1-cp312-cp312-win_amd64.whl",
+      "distribution": "scipy",
+      "version": "1.18.1",
+      "sha256": "5E4D44984ABC0020154EA81B247ADEDDCC3AC5527B975FF798BD1BA0ADC513C2",
+      "metadata_sha256": "C8313D18CA0168FF291FE0A3B50532F3A18B14547695E9AA7CA1C1CE6ECA92DC",
+      "license": "BSD License"
+    },
+    {
+      "path": "vendor/a5_wheels/setuptools-84.2.1-py3-none-any.whl",
+      "distribution": "setuptools",
+      "version": "84.2.1",
+      "sha256": "CA140B45D5325A9478F880E351484F62FEF15F336462E449CA0C03C873D589C2",
+      "metadata_sha256": "24939B84EAD30FF4581918C8D5A95AAFD377F6A8AFC61F30EA18358A8786BFA4",
+      "license": "MIT"
+    },
+    {
+      "path": "vendor/a5_wheels/six-1.17.0-py2.py3-none-any.whl",
+      "distribution": "six",
+      "version": "1.17.0",
+      "sha256": "4721F391ED90541FDDACAB5ACF947AA0D3DC7D27B2E1E8EDA2BE8970586C3274",
+      "metadata_sha256": "562042078C2752549F6D8A7C86DBC5DD708088A7BE6D80672EC7B07100B72468",
+      "license": "MIT License"
+    },
+    {
+      "path": "vendor/a5_wheels/threadpoolctl-3.7.0-py3-none-any.whl",
+      "distribution": "threadpoolctl",
+      "version": "3.7.0",
+      "sha256": "CD8B60B5641B45C67BBF73C64C843235FC2D8A480C87389F52F5DBEE893B86BE",
+      "metadata_sha256": "09B19E721560CD12246402D44E53C1EDE5194B8398EF60822F02CAB86CCF8D1F",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "path": "vendor/a5_wheels/typing_extensions-4.16.0-py3-none-any.whl",
+      "distribution": "typing_extensions",
+      "version": "4.16.0",
+      "sha256": "481CAA481374E813C1B176ADA14E97F1F67A4539CE9CFEB3F350D78D6370C2E8",
+      "metadata_sha256": "B05084CA1D50879865178D9FFF9FABEAB61BDFB1F361BFBDE95421FFC8F9BE46",
+      "license": "PSF-2.0"
+    },
+    {
+      "path": "vendor/a5_wheels/tzdata-2026.6-py2.py3-none-any.whl",
+      "distribution": "tzdata",
+      "version": "2026.6",
+      "sha256": "0A10EEC6E13EF16B627FABED9A5F2BA61A62B1C67F327305F4E7E412A70B4AEC",
+      "metadata_sha256": "8173DA8700DD125E60C9CAF7663D02EE3318851EE60D387B2B080F23A74A86A8",
+      "license": "SEE_WHEEL_METADATA"
+    },
+    {
+      "path": "vendor/a5_wheels/wrapt-2.5.1-cp312-cp312-win_amd64.whl",
+      "distribution": "wrapt",
+      "version": "2.5.1",
+      "sha256": "C39C7130EA0702C4AB0FAF12DA1DF1E02D5174305C17EDF02309E2F058C4114F",
+      "metadata_sha256": "08A8F7C73B33CB47350ED0140041873EAF1A3F29DB899FE0CDEF690214364389",
+      "license": "BSD-2-Clause"
+    }
+  ]
+}

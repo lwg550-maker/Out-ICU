@@ -1,0 +1,15 @@
+[
+  "age_linear",
+  "age_rcs_nonlinear",
+  "charlson_prior_no_age",
+  "selected_gcsm",
+  "gcsm_assessment_age_hours",
+  "gcsm_unassessable",
+  "log2_wpr_imputed",
+  "wpr_unavailable",
+  "initial_gcs_total_value",
+  "spo2_last",
+  "wbc_absolute_last",
+  "bun_last",
+  "inr_last"
+]

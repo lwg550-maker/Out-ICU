@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+  <title>Out-ICU | Mortality risk after ICU discharge in adults with acute TBI</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:light;--ink:#19333e;--muted:#405b65;--accent:#176663;--border:#d6e5e5;--paper:#f4f8f8}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+    main{margin:auto;padding:clamp(18px,4vw,40px) clamp(14px,4vw,34px) 34px;max-width:1060px}
+    header{border-bottom:2px solid var(--accent);padding-bottom:13px}
+    .tag{margin:0 0 6px;color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+    h1{font-size:clamp(1.6rem,4vw,2.25rem);letter-spacing:-.025em;line-height:1.16;margin:0 0 8px}
+    p{margin:5px 0 10px}
+    .intro{max-width:82ch;margin-bottom:0}
+    .rule{margin:12px 0 9px;color:var(--muted);font-size:.92rem}
+    section{background:#fff;padding:clamp(13px,2vw,20px);margin:11px 0;border:1px solid var(--border);border-radius:10px}
+    h2{margin:0 0 8px;font-size:1.13rem;line-height:1.25}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:9px 12px}
+    label{display:flex;min-width:0;flex-direction:column;justify-content:flex-end;gap:4px;font-size:.91rem;font-weight:650}
+    input,select{width:100%;min-width:0;padding:7px 8px;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1px solid #758b93;border-radius:5px}
+    input:disabled{background:#edf3f3;border-color:#aab9bf;color:var(--muted)}
+    small{display:block;margin-top:8px;color:var(--muted);font-size:.86rem;line-height:1.46}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+    button{padding:8px 15px;border:1px solid transparent;border-radius:6px;background:var(--accent);color:#fff;font:inherit;font-weight:650;cursor:pointer}
+    button[type=reset]{background:#e6eeee;color:var(--ink);border-color:var(--border)}
+    :is(input,select,button):focus-visible{outline:3px solid #217c95;outline-offset:2px}
+    #results{border-left:4px solid var(--accent)}
+    output{display:block;font-size:1rem;overflow-wrap:anywhere}
+    #out[data-state=risk]{color:var(--accent);font-size:clamp(1.05rem,4vw,1.42rem);font-weight:750}
+    #out[data-state=error]{color:#8e2626;font-weight:650}
+    footer{font-size:.86rem;color:var(--muted);margin-top:13px}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="tag">OUT-ICU · RESEARCH CALCULATOR · 11-INPUT GBST · v1</p>
+    <h1>Mortality after ICU discharge in adults with acute TBI</h1>
+    <p class="intro">For adults with acute traumatic brain injury (TBI) who survived the index continuous intensive care unit (ICU) episode. Estimates are for all-cause mortality within 90 and 180 days of the recorded end of that episode (t0), including deaths later in the same hospital admission.</p>
+  </header>
+  <p class="rule"><strong>Timing:</strong> Use only eligible information available by t0. Verify each record’s timing and eligibility before entering it.</p>
+  <noscript><p>This calculator requires JavaScript to run locally in your browser.</p></noscript>
+  <form id="calc" autocomplete="off" novalidate>
+    <section aria-labelledby="baseline">
+      <h2 id="baseline">1. Baseline information</h2>
+      <div class="grid">
+        <label>Age at admission (years, ≥18)<input id="age_at_admit" type="number" step="any" aria-describedby="baseline-help"></label>
+        <label>Prior Charlson index (excluding age)<input id="charlson_prior_no_age" type="number" step="1" aria-describedby="baseline-help"></label>
+      </div>
+      <small id="baseline-help">Both fields are required. Calculate the Charlson index using only prior hospitalizations that ended before the current admission. Do not count diagnoses from the current admission. Enter 0 only if no eligible prior admission or qualifying diagnosis is identified after review; do not use 0 when history is unknown.</small>
+    </section>
+    <section aria-labelledby="neurologic">
+      <h2 id="neurologic">2. Neurologic assessment</h2>
+      <div class="grid">
+        <label>Early reliable total GCS (3–15)<input id="initial_gcs_total" type="number" aria-describedby="gcs-help"></label>
+        <label>Last reliable GCS motor score (GCS-M)
+          <select id="selected_gcsm" aria-describedby="motor-help">
+            <option value="">Select a score or status</option><option value="NA">Not assessable</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </label>
+        <label>Hours from motor assessment to t0<input id="gcsm_assessment_age_hours" type="number" step="any" aria-describedby="motor-help"></label>
+      </div>
+      <small id="gcs-help"><strong>Early Glasgow Coma Scale (GCS):</strong> Use the first reliable assessment with eye, verbal, and motor scores recorded at the same time, within the first 6 hours of the index ICU episode and before t0. Leave blank if no eligible assessment is available.</small>
+      <small id="motor-help"><strong>Last motor score:</strong> Use the last reliable motor assessment during the index ICU episode, performed before t0 and available by t0. If scores conflict at the same time, use the lower score. Enter elapsed hours from the assessment itself, not from chart entry; the interval must be greater than zero. If no reliable motor score is available, select “Not assessable” and leave the interval blank. Exclude GCS assessments affected by neuromuscular blockade or by deep sedation (RASS ≤ −4) with sedative treatment.</small>
+    </section>
+    <section aria-labelledby="wpr">
+      <h2 id="wpr">3. White blood cell–to–platelet ratio (WPR)</h2>
+      <div class="grid">
+        <label>Paired white blood cell count (10⁹/L)<input id="wpr_wbc" type="number" step="any" aria-describedby="wpr-help"></label>
+        <label>Paired platelet count (10⁹/L)<input id="wpr_platelet" type="number" step="any" aria-describedby="wpr-help"></label>
+      </div>
+      <small id="wpr-help">Use the latest eligible paired results from the same specimen, collected in the 24 hours before t0. Both results must be available by t0. Enter both positive counts, not the ratio. If no eligible pair is available, leave both fields blank.</small>
+    </section>
+    <section aria-labelledby="latest">
+      <h2 id="latest">4. Latest eligible measurements</h2>
+      <p class="rule" id="latest-help">For each field, use the last eligible value measured during the index ICU episode within the 48 hours before t0 and available by t0. Leave the field blank if there is no eligible value; do not substitute a normal result.</p>
+      <div class="grid">
+        <label>SpO₂ (%)<input id="spo2_last" type="number" step="any" aria-describedby="latest-help latest-units"></label>
+        <label>White blood cell count (K/µL)<input id="wbc_absolute_last" type="number" step="any" aria-describedby="latest-help latest-units"></label>
+        <label>Blood urea nitrogen (mg/dL)<input id="bun_last" type="number" step="any" aria-describedby="latest-help latest-units"></label>
+        <label>International normalized ratio<input id="inr_last" type="number" step="any" aria-describedby="latest-help"></label>
+      </div>
+      <small id="latest-units">Enter SpO₂ as a percentage (e.g., 97, not 0.97). The latest white blood cell count is selected independently of the WPR pair; K/µL and 10⁹/L are numerically equivalent. Enter blood urea nitrogen (BUN), not urea.</small>
+    </section>
+    <div class="actions">
+      <button type="submit">Calculate mortality risk</button>
+      <button type="reset">Clear inputs</button>
+    </div>
+    <section id="results" aria-labelledby="risk-heading">
+      <h2 id="risk-heading">Estimated mortality risk</h2>
+      <output id="out" data-state="idle" aria-live="polite">No estimate yet.</output>
+      <small>These are the locked model’s original probabilities, without recalibration. They do not estimate rehabilitation potential or the benefit of a treatment. Do not use this calculator to make decisions about limiting treatment.</small>
+    </section>
+  </form>
+  <footer>For research use only. The model was evaluated in a later cohort at the same center but has not been independently validated at another center. Few patients had low motor scores at ICU discharge. Calculations run entirely in the browser; the page does not transmit or store the values you enter. Do not enter patient identifiers.</footer>
+</main>
+<script id="model" type="application/json">__MODEL__</script>
+<script id="engine">__ENGINE__</script>
+<script>
+"use strict";
+const model=JSON.parse(document.getElementById("model").textContent);
+const form=document.getElementById("calc"),out=document.getElementById("out");
+const motor=document.getElementById("selected_gcsm"),ageHours=document.getElementById("gcsm_assessment_age_hours");
+const labels={
+  age_at_admit:"age at admission (18 years or older)",
+  charlson_prior_no_age:"prior Charlson index (a nonnegative whole number)",
+  selected_gcsm:"GCS motor score (1 to 6, or Not assessable)",
+  gcsm_assessment_age_hours:"hours from motor assessment to t0",
+  wpr_wbc:"paired white blood cell count (greater than zero)",
+  wpr_platelet:"paired platelet count (greater than zero)",
+  initial_gcs_total:"early total GCS (a whole number from 3 to 15)",
+  spo2_last:"latest SpO₂ (0 to 100%)",
+  wbc_absolute_last:"latest white blood cell count (0 to 500 K/µL)",
+  bun_last:"latest blood urea nitrogen (0 to 300 mg/dL)",
+  inr_last:"latest INR (0.5 to 20)"
+};
+// Translate original engine errors at the UI boundary. The engine itself is embedded unmodified.
+const translated={
+  "末次可靠 GCS-M 和时间间隔应同时有效（间隔须大于零），或同时无法评估。":"Enter a reliable motor score and an interval greater than zero, or select Not assessable.",
+  "WPR 需要同标本的两项正值，或两项均不可用。":"For WPR, enter two positive counts from the same specimen, or leave both fields blank.",
+  "输入超出数值可处理范围。":"One or more inputs are outside the supported numerical range.",
+  "输出验证失败。":"The calculated probabilities did not pass validation."
+};
+function show(text,state){out.textContent=text;out.dataset.state=state;}
+function readInput(){
+  const payload={};
+  for(const el of form.querySelectorAll("input,select")){
+    if(el.validity.badInput)throw Error("Enter a valid number for "+labels[el.id]+".");
+    if(el===motor&&el.value==="")throw Error("Select a reliable GCS motor score or Not assessable.");
+    payload[el.id]=el.value===""||el.value==="NA"?null:Number(el.value);
+  }
+  return payload;
+}
+form.addEventListener("input",()=>{
+  show("Inputs changed. Recalculate to update the estimates.","idle");
+  ageHours.disabled=motor.value==="NA";
+  if(ageHours.disabled)ageHours.value="";
+});
+form.addEventListener("reset",()=>{
+  show("No estimate yet.","idle");
+  ageHours.disabled=false;
+});
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  let input;
+  try{input=readInput();}catch(error){show(error.message,"error");return;}
+  try{
+    const prediction=score(input,model);
+    show("90 days: "+prediction.display[0]+"  |  180 days: "+prediction.display[1],"risk");
+  }catch(error){
+    const prefix="请检查输入：";
+    const message=error.message;
+    const key=message.startsWith(prefix)?message.slice(prefix.length):"";
+    show(labels[key]?"Check "+labels[key]+".":translated[message]||"The estimate could not be calculated. Check the inputs and try again.","error");
+  }
+});
+</script>
+</body>
+</html>

@@ -218,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Keep restricted material and generated outputs outside the public source tree.
+/releases/11input-v1/code/data/
+/releases/11input-v1/code/vendor/
+/releases/11input-v1/code/**/private/
+/releases/11input-v1/code/**/private_data/
+/releases/11input-v1/code/Renew/main_fit/
+/releases/11input-v1/code/Renew/compact_gbst/run/
+/releases/11input-v1/code/**/draws/
+/releases/11input-v1/**/*.npz
+/releases/11input-v1/**/*.pkl
+/releases/11input-v1/**/*.joblib
+/releases/11input-v1/**/*.parquet
+/releases/11input-v1/**/*.zip

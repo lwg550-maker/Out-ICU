@@ -1,0 +1,22 @@
+[
+  "age_linear",
+  "age_rcs_nonlinear",
+  "sex_female",
+  "charlson_prior_no_age",
+  "log1p_rbc_completed_ml",
+  "non_rbc_component_ever",
+  "log1p_vasopressor_active_hours",
+  "log1p_cumulative_invasive_ventilation_hours",
+  "icp_monitor_or_csf_diversion_ever",
+  "cranial_operation_ever",
+  "log1p_icu_episode_hours",
+  "modified_non_neuro_sofa2_total",
+  "abnormal_non_neuro_organ_count",
+  "nonreactive_pupil_count",
+  "pupil_unassessable",
+  "selected_gcsm",
+  "gcsm_assessment_age_hours",
+  "gcsm_unassessable",
+  "log2_wpr_imputed",
+  "wpr_unavailable"
+]

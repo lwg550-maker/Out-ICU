@@ -1,2 +1,3 @@
 # Preserve released bytes so manifest hashes also verify after checkout.
 releases/2026-11-08/** -text
+releases/11input-v1/** -text

@@ -1,0 +1,157 @@
+column_name,role,data_type,generation_rule,unit,missing_rule,fold_learned_parameter,allowed_model_scope
+initial_gcs_total_value,extension_numeric,numeric,first reliable same-time E+V+M,points,retained,fold_local_only,M2
+initial_gcs_unassessable,extension_unavailable,binary,1 if no reliable complete assessment,binary,retained,fold_local_only,M2
+initial_pupil_nonreactive_count_value,extension_numeric,numeric,first deterministic bilateral pair,count,retained,fold_local_only,M2
+initial_pupil_unassessable,extension_unavailable,binary,1 if no complete pair,binary,retained,fold_local_only,M2
+icp_early,extension_numeric,numeric,numeric,mmHg,retained,fold_local_only,M2
+icp_highest,extension_numeric,numeric,numeric,mmHg,retained,fold_local_only,M2
+icp_last,extension_numeric,numeric,numeric,mmHg,retained,fold_local_only,M2
+icp_delta_last_minus_early,extension_numeric,numeric,numeric,mmHg,retained,fold_local_only,M2
+icp_summary_unavailable,extension_unavailable,binary,unavailable,binary,retained,fold_local_only,M2
+icp_last_freshness_hours,extension_freshness,numeric,freshness,hours,retained,fold_local_only,M2
+hours_since_icp_procedure,extension_numeric,numeric,t0-event_time,hours,retained,fold_local_only,M2
+icp_procedure_recency_unavailable,extension_unavailable,binary,1 if no qualifying event,binary,retained,fold_local_only,M2
+hours_since_cranial_operation,extension_numeric,numeric,t0-event_time,hours,retained,fold_local_only,M2
+cranial_operation_recency_unavailable,extension_unavailable,binary,1 if no qualifying event,binary,retained,fold_local_only,M2
+invasive_vent_active_t0,extension_binary,binary,visible current support evidence,binary,retained,fold_local_only,M2
+hours_since_invasive_vent_end,extension_numeric,numeric,t0-last visible stop,hours,retained,fold_local_only,M2
+invasive_vent_end_recency_unavailable,extension_unavailable,binary,1 if no visible stop,binary,retained,fold_local_only,M2
+vasopressor_active_t0,extension_binary,binary,last visible 4h state,binary,retained,fold_local_only,M2
+hours_since_vasopressor_end,extension_numeric,numeric,t0-last visible stop,hours,retained,fold_local_only,M2
+vasopressor_end_recency_unavailable,extension_unavailable,binary,1 if no visible stop,binary,retained,fold_local_only,M2
+rrt_ever,extension_binary,binary,rrt_ever,binary,retained,fold_local_only,M2
+rrt_active_t0,extension_binary,binary,rrt_active_t0,binary,retained,fold_local_only,M2
+hyperosmolar_ever,extension_binary,binary,hyperosmolar_ever,binary,retained,fold_local_only,M2
+sedative_active_t0,extension_binary,binary,sedative_active_t0,binary,retained,fold_local_only,M2
+nmb_active_t0,extension_binary,binary,nmb_active_t0,binary,retained,fold_local_only,M2
+heart_rate_early,extension_numeric,numeric,early,bpm,retained,fold_local_only,M2
+heart_rate_minimum,extension_numeric,numeric,minimum,bpm,retained,fold_local_only,M2
+heart_rate_maximum,extension_numeric,numeric,maximum,bpm,retained,fold_local_only,M2
+heart_rate_last,extension_numeric,numeric,last,bpm,retained,fold_local_only,M2
+heart_rate_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+heart_rate_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+systolic_bp_early,extension_numeric,numeric,early,mmHg,retained,fold_local_only,M2
+systolic_bp_worst,extension_numeric,numeric,worst,mmHg,retained,fold_local_only,M2
+systolic_bp_last,extension_numeric,numeric,last,mmHg,retained,fold_local_only,M2
+systolic_bp_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,mmHg,retained,fold_local_only,M2
+systolic_bp_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+systolic_bp_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+mean_arterial_pressure_early,extension_numeric,numeric,early,mmHg,retained,fold_local_only,M2
+mean_arterial_pressure_worst,extension_numeric,numeric,worst,mmHg,retained,fold_local_only,M2
+mean_arterial_pressure_last,extension_numeric,numeric,last,mmHg,retained,fold_local_only,M2
+mean_arterial_pressure_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,mmHg,retained,fold_local_only,M2
+mean_arterial_pressure_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+mean_arterial_pressure_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+respiratory_rate_early,extension_numeric,numeric,early,breaths/min,retained,fold_local_only,M2
+respiratory_rate_minimum,extension_numeric,numeric,minimum,breaths/min,retained,fold_local_only,M2
+respiratory_rate_maximum,extension_numeric,numeric,maximum,breaths/min,retained,fold_local_only,M2
+respiratory_rate_last,extension_numeric,numeric,last,breaths/min,retained,fold_local_only,M2
+respiratory_rate_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+respiratory_rate_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+temperature_c_early,extension_numeric,numeric,early,degC,retained,fold_local_only,M2
+temperature_c_minimum,extension_numeric,numeric,minimum,degC,retained,fold_local_only,M2
+temperature_c_maximum,extension_numeric,numeric,maximum,degC,retained,fold_local_only,M2
+temperature_c_last,extension_numeric,numeric,last,degC,retained,fold_local_only,M2
+temperature_c_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+temperature_c_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+spo2_early,extension_numeric,numeric,early,%,retained,fold_local_only,M2
+spo2_worst,extension_numeric,numeric,worst,%,retained,fold_local_only,M2
+spo2_last,extension_numeric,numeric,last,%,retained,fold_local_only,M2
+spo2_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,%,retained,fold_local_only,M2
+spo2_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+spo2_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+fio2_fraction_early,extension_numeric,numeric,early,fraction,retained,fold_local_only,M2
+fio2_fraction_worst,extension_numeric,numeric,worst,fraction,retained,fold_local_only,M2
+fio2_fraction_last,extension_numeric,numeric,last,fraction,retained,fold_local_only,M2
+fio2_fraction_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,fraction,retained,fold_local_only,M2
+fio2_fraction_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+fio2_fraction_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+peep_cmh2o_early,extension_numeric,numeric,early,cmH2O,retained,fold_local_only,M2
+peep_cmh2o_worst,extension_numeric,numeric,worst,cmH2O,retained,fold_local_only,M2
+peep_cmh2o_last,extension_numeric,numeric,last,cmH2O,retained,fold_local_only,M2
+peep_cmh2o_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,cmH2O,retained,fold_local_only,M2
+peep_cmh2o_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+peep_cmh2o_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+hemoglobin_early,extension_numeric,numeric,early,g/dL,retained,fold_local_only,M2
+hemoglobin_worst,extension_numeric,numeric,worst,g/dL,retained,fold_local_only,M2
+hemoglobin_last,extension_numeric,numeric,last,g/dL,retained,fold_local_only,M2
+hemoglobin_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,g/dL,retained,fold_local_only,M2
+hemoglobin_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+hemoglobin_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+wbc_absolute_early,extension_numeric,numeric,early,K/uL,retained,fold_local_only,M2
+wbc_absolute_minimum,extension_numeric,numeric,minimum,K/uL,retained,fold_local_only,M2
+wbc_absolute_maximum,extension_numeric,numeric,maximum,K/uL,retained,fold_local_only,M2
+wbc_absolute_last,extension_numeric,numeric,last,K/uL,retained,fold_local_only,M2
+wbc_absolute_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+wbc_absolute_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+platelet_absolute_early,extension_numeric,numeric,early,K/uL,retained,fold_local_only,M2
+platelet_absolute_worst,extension_numeric,numeric,worst,K/uL,retained,fold_local_only,M2
+platelet_absolute_last,extension_numeric,numeric,last,K/uL,retained,fold_local_only,M2
+platelet_absolute_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,K/uL,retained,fold_local_only,M2
+platelet_absolute_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+platelet_absolute_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+sodium_early,extension_numeric,numeric,early,mEq/L,retained,fold_local_only,M2
+sodium_minimum,extension_numeric,numeric,minimum,mEq/L,retained,fold_local_only,M2
+sodium_maximum,extension_numeric,numeric,maximum,mEq/L,retained,fold_local_only,M2
+sodium_last,extension_numeric,numeric,last,mEq/L,retained,fold_local_only,M2
+sodium_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+sodium_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+potassium_early,extension_numeric,numeric,early,mEq/L,retained,fold_local_only,M2
+potassium_minimum,extension_numeric,numeric,minimum,mEq/L,retained,fold_local_only,M2
+potassium_maximum,extension_numeric,numeric,maximum,mEq/L,retained,fold_local_only,M2
+potassium_last,extension_numeric,numeric,last,mEq/L,retained,fold_local_only,M2
+potassium_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+potassium_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+bicarbonate_early,extension_numeric,numeric,early,mEq/L,retained,fold_local_only,M2
+bicarbonate_minimum,extension_numeric,numeric,minimum,mEq/L,retained,fold_local_only,M2
+bicarbonate_maximum,extension_numeric,numeric,maximum,mEq/L,retained,fold_local_only,M2
+bicarbonate_last,extension_numeric,numeric,last,mEq/L,retained,fold_local_only,M2
+bicarbonate_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+bicarbonate_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+bun_early,extension_numeric,numeric,early,mg/dL,retained,fold_local_only,M2
+bun_worst,extension_numeric,numeric,worst,mg/dL,retained,fold_local_only,M2
+bun_last,extension_numeric,numeric,last,mg/dL,retained,fold_local_only,M2
+bun_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,mg/dL,retained,fold_local_only,M2
+bun_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+bun_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+creatinine_early,extension_numeric,numeric,early,mg/dL,retained,fold_local_only,M2
+creatinine_worst,extension_numeric,numeric,worst,mg/dL,retained,fold_local_only,M2
+creatinine_last,extension_numeric,numeric,last,mg/dL,retained,fold_local_only,M2
+creatinine_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,mg/dL,retained,fold_local_only,M2
+creatinine_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+creatinine_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+glucose_early,extension_numeric,numeric,early,mg/dL,retained,fold_local_only,M2
+glucose_minimum,extension_numeric,numeric,minimum,mg/dL,retained,fold_local_only,M2
+glucose_maximum,extension_numeric,numeric,maximum,mg/dL,retained,fold_local_only,M2
+glucose_last,extension_numeric,numeric,last,mg/dL,retained,fold_local_only,M2
+glucose_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+glucose_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+lactate_early,extension_numeric,numeric,early,mmol/L,retained,fold_local_only,M2
+lactate_worst,extension_numeric,numeric,worst,mmol/L,retained,fold_local_only,M2
+lactate_last,extension_numeric,numeric,last,mmol/L,retained,fold_local_only,M2
+lactate_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,mmol/L,retained,fold_local_only,M2
+lactate_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+lactate_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+inr_early,extension_numeric,numeric,early,ratio,retained,fold_local_only,M2
+inr_worst,extension_numeric,numeric,worst,ratio,retained,fold_local_only,M2
+inr_last,extension_numeric,numeric,last,ratio,retained,fold_local_only,M2
+inr_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,ratio,retained,fold_local_only,M2
+inr_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+inr_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+albumin_early,extension_numeric,numeric,early,g/dL,retained,fold_local_only,M2
+albumin_worst,extension_numeric,numeric,worst,g/dL,retained,fold_local_only,M2
+albumin_last,extension_numeric,numeric,last,g/dL,retained,fold_local_only,M2
+albumin_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,g/dL,retained,fold_local_only,M2
+albumin_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+albumin_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+bilirubin_total_early,extension_numeric,numeric,early,mg/dL,retained,fold_local_only,M2
+bilirubin_total_worst,extension_numeric,numeric,worst,mg/dL,retained,fold_local_only,M2
+bilirubin_total_last,extension_numeric,numeric,last,mg/dL,retained,fold_local_only,M2
+bilirubin_total_delta_last_minus_early,extension_numeric,numeric,delta_last_minus_early,mg/dL,retained,fold_local_only,M2
+bilirubin_total_summary_unavailable,extension_unavailable,binary,1 unless all four summaries observed,binary,retained,fold_local_only,M2
+bilirubin_total_last_freshness_hours,extension_freshness,numeric,t0-last availability_time,hours,retained,fold_local_only,M2
+pupil_freshness_hours,extension_freshness,numeric,t0-frozen availability_time,hours,retained,fold_local_only,M2
+wpr_freshness_hours,extension_freshness,numeric,t0-frozen availability_time,hours,retained,fold_local_only,M2
+sofa_rollback_steps,extension_numeric,numeric,copy frozen metadata,count,retained,fold_local_only,M2
+sofa_observed_domain_n,extension_numeric,numeric,copy frozen metadata,count,retained,fold_local_only,M2
+sofa_all_domains_unobserved_48h,extension_binary,binary,copy frozen metadata,binary,retained,fold_local_only,M2
